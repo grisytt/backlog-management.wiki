@@ -658,3 +658,98 @@ Screenshot:
 
 ![image](https://user-images.githubusercontent.com/105946195/185263588-e771b585-a1aa-4089-b1ba-8f0fa7a4e15a.png)
 
+### 3. Backlog Management
+Scripts:
+
+
+    from selenium import webdriver
+    from selenium.webdriver.support.select import Select
+    from selenium.webdriver.common.by import By
+    import time
+    
+    
+    if __name__ == '__main__':
+        chrome_options = webdriver.ChromeOptions()
+        chrome_options.add_experimental_option('excludeSwitches', ['enable-automation'])
+    
+        # initialize
+        browser = webdriver.Chrome(options=chrome_options)
+        browser.maximize_window()
+        browser.get("http://ppmtoolspringbootreact-env.eba-yzwvcxb3.us-east-1.elasticbeanstalk.com/")
+        time.sleep(3)
+    
+        # Login
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/div/a[2]').click()
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[1]/input').send_keys('ui@test.com')
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[2]/input').send_keys('Aa1234567')
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/input').click()
+        time.sleep(3)
+    
+        # create new project
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/a').click()
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[1]/input').send_keys('Backlog UI Test')
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[2]/input').send_keys('UI001')
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[3]/textarea').send_keys('UI Test for backlog management')
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/input').click()
+        time.sleep(3)
+    
+        # project board
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/div/div/div/div[3]/ul/a[1]/li/i').click()
+        time.sleep(3)
+    
+        # add project task
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/a/i').click()
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[1]/input').send_keys('task1')
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[2]/textarea').send_keys('add task successfully')
+        priority_select = Select(browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[4]/select'))
+        priority_select.select_by_index(2)
+        status_select = Select(browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[5]/select'))
+        status_select.select_by_index(2)
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/input').click()
+        time.sleep(3)
+    
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/a/i').click()
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[1]/input').send_keys('task2')
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[2]/textarea').send_keys(
+            'add the second task')
+        priority_select = Select(browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[4]/select'))
+        priority_select.select_by_index(1)
+        status_select = Select(browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[5]/select'))
+        status_select.select_by_index(1)
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/input').click()
+        time.sleep(3)
+    
+        # update project task
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div[2]/div[2]/div[2]/a').click()
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[1]/input').send_keys('update task 1')
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[2]/textarea').send_keys('finish updating task 1')
+        Select(browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[4]/select')).select_by_index(2)
+        Select(browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/div[5]/select')).select_by_index(3)
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/form/input').click()
+        time.sleep(3)
+    
+        # delete project task
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div[1]/div[2]/div[2]/button').click()
+        time.sleep(3)
+        browser.switch_to.alert.accept()
+        time.sleep(3)
+        browser.find_element(By.XPATH, '//*[@id="mobile-nav"]/ul[1]/li/a').click()
+        time.sleep(3)
+    
+        # delete project
+        browser.find_element(By.XPATH, '//*[@id="root"]/div/div/div/div/div/div/div/div/div[3]/ul/a[3]/li/i').click()
+        time.sleep(3)
+        browser.switch_to.alert.accept()
+        time.sleep(3)
+
+Screenshot:
